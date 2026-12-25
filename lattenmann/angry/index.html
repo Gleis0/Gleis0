@@ -133,11 +133,13 @@ function create(level){
  world.on('begin-contact',ct=>{
   if(time<.6)return;const A=ct.getFixtureA().getBody(),B=ct.getFixtureB().getBody(),a=A.getUserData(),b=B.getUserData();
   const wm=ct.getWorldManifold(null);if(!wm||!wm.points[0])return;const p=wm.points[0],va=A.getLinearVelocityFromWorldPoint(p),vb=B.getLinearVelocityFromWorldPoint(p),n=wm.normal,v=Math.abs((va.x-vb.x)*n.x+(va.y-vb.y)*n.y);
+  // Teebeutel: ein Treffer genügt, egal wie sanft
+  for(const [me,other] of [[a,b],[b,a]])if(me.type==='beutel'&&!me.dead&&(other.kind==='bird'||other.kind==='cube'||v>2.2)){me.hp=0;me.dead=true;dead.push([me,other])}
   if(v<1)return;const ma=weigh(A),mb=weigh(B),eff=ma*mb/(ma+mb);
   if(v>2.2)events.push({type:'hit',x:p.x,y:p.y,v,mat:a.mat||b.mat||a.kind});
   for(const [me,other,mo] of [[a,b,mb],[b,a,ma]]){
    if(me.kind==='bird'){if(!me.touched&&other.kind!=='bird'){me.touched=time}continue}
-   if(me.hp==null)continue;let dmg;
+   if(me.hp==null||me.dead)continue;let dmg;
    if(other.kind==='bird'||other.kind==='cube')dmg=(v-.8)*other.mass*(me.kind==='foe'?1.6:other.vs[me.mat]??1);
    else dmg=Math.max(0,v-(me.kind==='foe'?1.8:2.6))*eff*(me.kind==='foe'?2.2:.9);
    if(dmg>0){me.hp-=dmg;me.shock=time;if(me.hp<=0&&!me.dead){me.dead=true;dead.push([me,other])}}
@@ -147,7 +149,7 @@ function create(level){
   events.push({type:'boom',x,y,R});
   for(const o of list){if(o.dead||o.kind==='fels')continue;const p=o.body.getPosition(),dx=p.x-x,dy=p.y-y,d=Math.hypot(dx,dy)-(o.r||Math.min(o.w||0,o.h||0)/2||0);if(d>R)continue;const q=1-Math.max(0,d)/R,l=Math.hypot(dx,dy)||1;
    if(o.kind!=='bird')o.body.setAwake(true);const J=force*q*Math.min(3,Math.sqrt(o.body.getMass()));o.body.applyLinearImpulse(new V(dx/l*J,(dy/l+.35)*J),p,true);
-   if(o.hp!=null&&o.kind!=='bird'){o.hp-=dmg*q;o.shock=time;if(o.hp<=0){o.dead=true;dead.push([o,null])}}}
+   if(o.hp!=null&&o.kind!=='bird'){o.hp-=o.type==='beutel'?99:dmg*q;o.shock=time;if(o.hp<=0){o.dead=true;dead.push([o,null])}}}
  }
  function remove(o){const i=list.indexOf(o);if(i<0)return;list.splice(i,1);world.destroyBody(o.body)}
  function mkBird(type,x,y,vx,vy,part){const t=BIRD[type],r=part?t.r*.85:t.r,o=add({kind:'bird',type,r,vs:t.vs,born:time,part:!!part,used:!!part},{type:'dynamic',bullet:true,position:new V(x,y),linearVelocity:new V(vx,vy),angularDamping:1.6},new PL.Circle(r),{density:t.d,friction:.6,restitution:.22});o.mass=o.body.getMass();o.pre={x:vx,y:vy};return o}

@@ -575,7 +575,7 @@ try{record=+localStorage.lattemax||0;speedBest=+localStorage.lattespeed||0;stars
 const score=()=>Math.floor(dist)+bonus, mult=()=>Math.min(5,1+Math.floor(chain/4)), pace=()=>{
  if(kind==='speed')return 1.3+clock*.042+clock*clock*.00012;
  if(kind==='level')return 1.45+(lvl-1)*.16+.4*Math.min(1,dist/goal);
- const v=1+dist/300+count*.05;return v<2.6?v:2.6+(v-2.6)*.28
+ return 1.3+clock*.018
 }, beat=()=>kind==='speed'?.92/(1+clock/62):kind==='level'?.78/(1+(lvl-1)*.052):.77/(1+dist/5000), tempo=()=>Math.max(1,.6/beat()), hard=()=>kind==='speed'?7+row:kind==='level'?(row<2?row:9+lvl*2.6+row*.14):row, scale=z=>(1-z/64)/(1+z/28);
 // ===== Figuren, Rahm-Turbo und Effekte =====
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
