@@ -8,7 +8,7 @@
 .sq,#play button{width:44px;height:44px;border-radius:13px;background:linear-gradient(#2c4482,#0f1a3c);border:2.5px solid #05060f;box-shadow:0 0 0 1.5px #ffd24a inset,0 3px 0 #05060f;display:grid;place-items:center;font-size:21px}.sq svg{width:24px;height:24px;fill:#fff}.sq[hidden]{display:none}
 #home.on{display:grid}#home{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 22px);justify-items:center;gap:12px;z-index:2}.wide #home{left:50%;right:4%;bottom:7%}
 .go{width:min(300px,78vw);height:66px;font-size:26px;border-radius:20px;color:#3a1804;background:linear-gradient(#fff6c2,#ffd24a 38%,#e09a1a 62%,#a86a08);border:3px solid #05060f;box-shadow:0 0 0 2.5px #fff inset,0 0 26px #ffb93a88,0 6px 0 #05060f;display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.02em}.go i{border-left:17px solid #3a1804;border-top:11px solid transparent;border-bottom:11px solid transparent}.go:active,.row button:active,.btns button:active{transform:translateY(3px)}
-.row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;width:min(320px,84vw)}.row button{height:56px;border-radius:15px;background:linear-gradient(#2c4482,#0f1a3c);border:2.5px solid #05060f;box-shadow:0 0 0 1.5px #ffd24a inset,0 4px 0 #05060f;font-size:13px;line-height:1.15}.row small{display:block;font-size:10px;color:#9fd0ff;margin-top:2px}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(340px,88vw)}.row button{height:56px;border-radius:15px;background:linear-gradient(#2c4482,#0f1a3c);border:2.5px solid #05060f;box-shadow:0 0 0 1.5px #ffd24a inset,0 4px 0 #05060f;font-size:13px;line-height:1.15}.row small{display:block;font-size:10px;color:#9fd0ff;margin-top:2px}
 #play{left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 8px);justify-content:center;gap:14px;z-index:2;pointer-events:none}#play button{pointer-events:auto;position:relative;width:52px;height:46px}#play img{width:40px;height:40px}#play b{position:absolute;right:-7px;top:-8px;min-width:22px;height:22px;border-radius:11px;background:#e0143c;border:2px solid #05060f;font-size:12px;line-height:18px;text-align:center}#play .sel{box-shadow:0 0 0 3px #9fd0ff inset,0 0 20px #9fd0ff}.wide #play{left:auto;right:auto;left:14px;bottom:10px}
 #shade.on{display:grid}#shade{inset:0;place-items:center;background:#04061ab8;z-index:5;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 article{width:min(360px,92vw);max-height:92dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:18px 16px 18px;border-radius:24px;background:linear-gradient(#fbfcff,#dfe6f6 55%,#b8c6e4);color:#0c1430;border:4px solid #05060f;box-shadow:0 0 0 3px #ffd24a inset,0 0 0 5px #fff8 inset,0 14px 50px #000a;text-align:center;animation:up .3s cubic-bezier(.2,1.5,.4,1)}@keyframes up{from{transform:translateY(40px) scale(.9);opacity:0}}
@@ -27,7 +27,7 @@ button#record{font:inherit;font-size:18px;box-shadow:none;cursor:pointer;color:#
 
 .lb-link,.lb-tabs button,.lb-name button{border:2.5px solid #05060f;border-radius:11px;background:#fff;color:#0c1430;padding:0 12px}#lb{margin-top:10px}
 @media(prefers-reduced-motion:reduce){article,.dias i,.grid .now{animation:none}}
-.row.two{grid-template-columns:1fr;width:min(200px,60vw)}.row button small:empty{display:none}#play button#drop{width:66px;height:50px;border-radius:17px}#play #drop img{width:46px;height:46px}#drop.no img{filter:grayscale(1);opacity:.45}.sub{margin:0;font-size:13px}.help img{width:34px;height:34px}#worlds{position:fixed;right:max(8px,env(safe-area-inset-right));top:29dvh;display:none;flex-direction:column;gap:9px;z-index:4}#worlds.on{display:flex}
+.row.two{grid-template-columns:1fr 1fr;width:min(300px,78vw)}.row button small:empty{display:none}#play button#drop{width:66px;height:50px;border-radius:17px}#play #drop img{width:46px;height:46px}#drop.no img{filter:grayscale(1);opacity:.45}.sub{margin:0;font-size:13px}.help img{width:34px;height:34px}#worlds{position:fixed;right:max(8px,env(safe-area-inset-right));top:29dvh;display:none;flex-direction:column;gap:9px;z-index:4}#worlds.on{display:flex}
 #worlds button{position:relative;width:54px;height:54px;min-height:0;padding:0;border:0;background:none;box-shadow:none;border-radius:50%;cursor:pointer;transition:transform .16s,filter .2s;filter:saturate(.75) brightness(.86)}
 #worlds button[aria-current]{transform:scale(1.14);filter:none}#worlds button:active{transform:scale(.92)}@media(hover:hover){#worlds button:hover{filter:none;transform:scale(1.1) rotate(-6deg)}}
 #worlds canvas{width:100%;height:100%;display:block}#worlds .n::after{content:"NEU";position:absolute;left:-13px;top:-5px;background:#e8392f;color:#fff;font:900 9.5px Arial;padding:3px 5px;border-radius:7px;border:2px solid #fff;box-shadow:0 0 0 2px #04060f;transform:rotate(-12deg)}
@@ -38,7 +38,7 @@ button#record{font:inherit;font-size:18px;box-shadow:none;cursor:pointer;color:#
 .akte{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;margin-top:8px}.akte span{display:flex;align-items:center;font-size:17px}.akte img{width:36px;height:36px}.leise{opacity:.75;margin-top:6px}.num{font-size:27px;line-height:1.15}</style></head><body>
 <canvas id="game" role="img" aria-label="Anwaltmann: Rennspiel durch die Nachtstadt, von der Polizei verfolgt"></canvas>
 <div id="top"><button id="help" class="sq" aria-label="Spielanleitung">?</button><button id="snd" class="sq"></button><button id="pause" class="sq" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div>
-<div id="home"><button id="go" class="go"><i></i>FAHREN</button><div class="row two"><button id="rank">RANGLISTE<small id="best"></small></button></div></div>
+<div id="home"><button id="go" class="go"><i></i>FAHREN</button><div class="row two"><button id="knast" onclick="location.href='../knast/'">KNAST<small>Ausbruch</small></button><button id="rank">RANGLISTE<small id="best"></small></button></div></div>
 <div id="shade"><article id="box" role="dialog" aria-live="polite"></article></div>
 <script>
 // Jademann – Grafik. Alles wird gezeichnet, keine Bilddateien.
@@ -249,12 +249,12 @@ G.ANW={Game,curve,hill,LANE,SEG,D0,HALF,h1,bot};if(typeof module!=='undefined')m
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>
 // Anwaltmann – Figur, Autos, Nachtstadt (Grundwerkzeug aus jade/art.js)
-const INK='#05060f',GOLDV='#ffd24a',NAVY='#16244a',HA={l:'#c08455',m:'#9c6238',d:'#6e3f20'};
+const INK='#05060f',GOLDV='#ffd24a',NAVY='#16244a',HA={l:'#f4cda8',m:'#dfab80',d:'#b87f56'};
 const ln=(k,w,...a)=>{c.beginPath();c.moveTo(a[0],a[1]);for(let i=2;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.strokeStyle=k;c.lineWidth=w;c.stroke()};
 // Paragraf als Form
 function par(x,y,s,k=GOLDV,o=INK,w=0){c.save();c.translate(x,y);c.scale(s,s);c.font='900 30px Georgia,"Times New Roman",serif';c.textAlign='center';c.textBaseline='middle';if(w){c.lineJoin='round';c.strokeStyle=o;c.lineWidth=w;c.strokeText('§',0,0)}c.fillStyle=k;c.fillText('§',0,0);c.restore()}
 // ===== Kopf: y=0 Kinn, Mitte x=0, ca. 66 breit, 96 hoch =====
-const TAT='#101a3ae0';
+const TAT='#1c2c54d8';
 function hals(){pa('M-17,-14 L-20,18 C-8,28 8,28 20,18 L17,-14Z',lin(-18,0,18,0,HA.m,HA.d),INK,2.400);
  // Halstattoos: Waage und Rose
  c.save();c.lineCap='round';ln(TAT,1.400,-12,2,-3,2);ln(TAT,1.400,-7.500,-1,-7.500,12);ln(TAT,1.200,-10.500,12.500,-4.500,12.500);for(const x of [-12,-3]){ln(TAT,.9,x,2,x-2.500,7);ln(TAT,.9,x,2,x+2.500,7);pa('M'+(x-3)+',7 Q'+x+',11 '+(x+3)+',7Z',TAT)}
@@ -280,7 +280,7 @@ function kopf(m='cool',o={}){const alk=m==='alk',gr=m==='gras',ko=m==='koks',sch
   if(!sch&&!ko)pa('M'+(X-8.500)+','+(Y-1)+' C'+(X-5)+','+(Y-h-3)+' '+(X+5)+','+(Y-h-3)+' '+(X+8.500)+','+(Y-1)+' C'+(X+5)+','+(Y-h+(gr?1.500:0))+' '+(X-5)+','+(Y-h+(gr?1.500:0))+' '+(X-8.500)+','+(Y-1)+'Z',HA.m,INK,1.200);pa('M'+(X-6)+','+(Y+h+2.500)+' Q'+X+','+(Y+h+5)+' '+(X+6)+','+(Y+h+2.500),null,'#4a261277',1.200)}
  pa('M-2,-37 C-4,-30 -6.500,-26.500 -4.500,-24.300 C-2,-22.800 2,-22.800 4.500,-24.300 C6.500,-26.500 4,-30 2,-37',null,'#4a2612',1.800);if(ko||o.nase){el(-3.200,-23.800,1.600,.9,'#fff');el(3,-23.500,1.300,.8,'#fff');el(4.500,-21.800,.8,.7,'#fff')}
  // Mund
- if(sch){el(0,-13.500,6.500,6,INK);el(0,-10.500,4,2.500,'#ff7a7a')}else if(ko){rr(-9.500,-19,19,9,3,INK);for(let i=0;i<5;i++)rr(-8.200+i*3.350,-17.800+sin(t*40)*.4,2.800,6.600,.7,i===1?GOLDV:'#fff');ln(INK,1,-8,-14.500,8,-14.500)}else if(alk){const q=pa('M-10,-18 C-5,-15 5,-15 10,-19 C10,-8 -8,-7 -10,-18Z',INK,INK,1.600);c.save();c.clip(q);c.fillStyle='#fff';c.fillRect(-11,-19,22,4.500);el(2,-9,6,3,'#ff7a7a');c.restore()}else if(gr){const q=pa('M-9,-17 C-4,-14 5,-14 10,-18 C8,-10 -5,-9 -9,-17Z','#fff',INK,1.800);void q}else pa(kn?'M-9,-12 C-4,-16 4,-16 9,-12':'M-9,-14.500 C-3,-13.500 4,-14 9,-17.500',null,INK,2.400),pa('M-6.500,-12.300 C-3,-9.500 4,-9.800 7,-13.500 C4,-12 -3,-11.800 -6.500,-12.300Z','#b8604e');
+ if(sch){el(0,-13.500,6.500,6,INK);el(0,-10.500,4,2.500,'#ff7a7a')}else if(ko){rr(-9.500,-19,19,9,3,INK);for(let i=0;i<5;i++)rr(-8.200+i*3.350,-17.800+sin(t*40)*.4,2.800,6.600,.7,i===1?GOLDV:'#fff');ln(INK,1,-8,-14.500,8,-14.500)}else if(alk){const q=pa('M-10,-18 C-5,-15 5,-15 10,-19 C10,-8 -8,-7 -10,-18Z',INK,INK,1.600);c.save();c.clip(q);c.fillStyle='#fff';c.fillRect(-11,-19,22,4.500);el(2,-9,6,3,'#ff7a7a');c.restore()}else if(gr){const q=pa('M-9,-17 C-4,-14 5,-14 10,-18 C8,-10 -5,-9 -9,-17Z','#fff',INK,1.800);void q}else pa(kn?'M-9,-12 C-4,-16 4,-16 9,-12':'M-9,-14.500 C-3,-13.500 4,-14 9,-17.500',null,INK,2.400),pa('M-6.500,-12.300 C-3,-9.500 4,-9.800 7,-13.500 C4,-12 -3,-11.800 -6.500,-12.300Z','#c4705c');
  // Beigaben
  if(gr){c.save();c.translate(9,-15);c.rotate(.25);rr(-1,-2.200,17,4.400,1.800,INK);rr(0,-1.300,13,2.600,1,'#fffaf0');rr(12,-1.300,3,2.600,1,'#ff7a1a');c.restore();for(let i=0;i<4;i++){const u=(t*.5+i*.25)%1;c.globalAlpha=(1-u)*.55;el(25+sin(u*6+i)*4,-13-u*36,3+u*7,2.500+u*6,'#d8f0c8');c.globalAlpha=1}}}
 // Panzerkette mit Paragraf
