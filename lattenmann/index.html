@@ -435,23 +435,30 @@ function foeGaggi(look=-1,mood='smirk',blink=0,king=0){ // rote Giebelbox, gelbe
  const G='#ffcf1a',P=[[5.4,7.4,2.7],[1.3,5.5,2.5],[-2.5,3.5,2.1]];for(const [y,w,h] of P)ell(0,y,w+1,h+1,ink);poly(ink,-3,-3.4,-2,-6.4,2.6,-10,2.5,-7,3.6,-3.4);for(const [y,w,h] of P){ell(0,y,w,h,'#c98a00');ell(-.4,y-.5,w-.5,h-.5,G);ell(-w*.5,y-h*.45,w*.24,.6,'#fff3b0')}poly(G,-1.8,-3.8,-1,-5.8,1.7,-8.2,1.5,-6.4,2.2,-3.8);
  fEyes(0,1.1,1.95,look,mood,blink);fMouth(0,5.6,1.9,mood)
 }
-function foeRahm(look=-1,mood='smirk',blink=0){ // Kafirähmli mit aufgerissenem Deckel
- poly(ink,-11.2,-6,11.2,-6,8.3,10.6,-8.3,10.6);poly('#fff6e2',-9.9,-5,9.9,-5,7.3,9.3,-7.3,9.3);poly('#dcc9a4',5.6,-5,9.9,-5,7.3,9.3,4.3,9.3);for(const x of [-6.4,-3.3,3.3])poly('#eadcc0',x*1.12,-3,x*1.12+.9,-3,x*.86+.8,9.3,x*.86,9.3);r(-7.4,7.6,14.8,1.7,'#c98d58');
- poly(ink,5,-9,15,-16.5,17.6,-13,11,-5.5);poly('#c9d2e0',6.4,-8.6,14.6,-14.7,16,-12.9,10.6,-7);poly('#ffffff',6.4,-8.6,14.6,-14.7,15,-14.2,7.6,-8);
- ell(0,-7,12.4,3.5,ink);ell(0,-7.2,11,2.4,'#c9d2e0');ell(.5,-6.9,9.2,1.6,'#fffdf6');ell(-3,-7.3,4,.6,'#ffffff');
- fEyes(0,-.2,2.9,look,mood,blink);fMouth(0,5.1,2.4,mood)
+function hanf(z=1,a='#2f9a3e',b='#8be86a'){ // Hanfblatt, Stiel im Ursprung
+ const L=[[0,12],[.55,10.5],[-.55,10.5],[1.1,8],[-1.1,8],[1.75,4.6],[-1.75,4.6]],f=(l,w,k)=>poly(k,0,.6,-w*.7,-l*.22,-w*.45,-l*.3,-w,-l*.45,-w*.55,-l*.52,-w*.8,-l*.66,-w*.35,-l*.74,0,-l,w*.35,-l*.74,w*.8,-l*.66,w*.55,-l*.52,w,-l*.45,w*.45,-l*.3,w*.7,-l*.22);
+ c.save();c.scale(z,z);for(const [q,l] of L){c.save();c.rotate(q);f(l+1.3,l*.17+1.1,ink);c.restore()}for(const [q,l] of L){c.save();c.rotate(q);f(l,l*.17,a);r(-.3,-l*.82,.6,l*.8,b);c.restore()}c.restore()
 }
-function foeMilch(look=-1,mood='smirk',blink=0){ // saure Milch: verbeulter Karton, grüner Schimmel
- r(-7.2,-22,14.4,5,ink);r(-6,-21,12,3,'#f4f8ff');r(-6,-18.8,12,.9,'#b9c8dc');poly(ink,-7.4,-18.2,7.4,-18.2,12,-8.4,-12,-8.4);poly('#3aa05a',-6.4,-17,6.4,-17,10.3,-9,-10.3,-9);poly('#5cc47a',-6.4,-17,-1.6,-17,-4,-9,-10.3,-9);
- r(-12,-9.2,24,22.6,ink);r(-10.7,-8,21.4,20.2,'#f4f8ff');r(6.4,-8,4.3,20.2,'#c4d2e6');r(-10.7,-8,2.4,20.2,'#ffffff');r(-10.7,7.2,21.4,5,'#3aa05a');r(6.4,7.2,4.3,5,'#28794a');print('SAUER',0,9.8,4.2,'#ffffff');
- const S='#a8d84a';r(-10.7,-8,21.4,1.8,S);for(const [x,h] of [[-9.6,5],[-5.6,2.6],[3.2,3],[7.6,6]]){r(x,-7,2.6,h,S);ell(x+1.3,-7+h,1.3,1.4,S)}ell(8.9,-2.2,.6,.8,'#e6ff9a');
- fEyes(0,-1.4,3.3,look,mood,blink);fMouth(0,4.5,2.6,mood)
+function foeCbd(look=-1,mood='smirk',blink=0,king=0){ // CBD-Latte: grüner Becher, aus dem Hanf wächst
+ if(!king){for(const [x,q,z] of [[-5,-.5,.78],[5,.5,.78],[0,0,1]])at(x,-13,1,()=>{c.rotate(q);hanf(z)})}
+ else{poly(ink,-9.5,-13,-11,-23.5,-5,-18.6,0,-26,5,-18.6,11,-23.5,9.5,-13);poly('#ffcf3a',-8.4,-14,-9.6,-21,-4.7,-17,0,-23.8,4.7,-17,9.6,-21,8.4,-14);poly('#fff0a0',-8.4,-14,-9.6,-21,-5.4,-17.6,-5.4,-14);for(const [x,y,k] of [[-10.6,-23.3,'#ff3340'],[0,-25.6,'#8be86a'],[10.6,-23.3,'#ff3340']]){ell(x,y,1.9,1.9,ink);ell(x,y,1.2,1.2,k)}}
+ poly(ink,-11.4,-11,11.4,-11,8.7,14.4,-8.7,14.4);const g=c.createLinearGradient(-11,0,11,0);for(const [k,v] of [[0,'#14612e'],[.17,'#5fd66a'],[.4,'#35b04c'],[.72,'#239040'],[1,'#0f5026']])g.addColorStop(k,v);poly(g,-10.1,-10,10.1,-10,7.6,13.2,-7.6,13.2);
+ poly('#c4844a',-7.9,10.4,0,8.9,7.9,10,7.6,13.2,-7.6,13.2);poly('#fffaf3',-7.8,11.6,0,10.6,7.8,11.4,7.6,13.2,-7.6,13.2);poly('#d8ffc880',-8.7,-8,-7.3,-8,-6,8,-7,8);
+ r(-12.6,-13.6,25.2,4.6,ink);r(-11.4,-12.6,22.8,2.6,king?'#ffcf3a':'#fffaf3');r(-11.4,-12.6,22.8,.8,'#ffffff');
+ fEyes(0,-3.4,3.2,look,mood,blink);fMouth(0,2.7,2.7,mood);print('CBD',0,9,3.6,'#fffaf3')
 }
-function foeAnt(look=-1,mood='smirk',blink=0){ // dicke Zuckerameise
- c.lineCap='round';for(const [w,k] of [[3.2,ink],[1.4,'#a8432a']]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();for(const d of [-1,1]){for(const [y,e] of [[2,-1],[5,3],[7.5,8]]){c.moveTo(d*5,y);c.lineTo(d*11.5,y+e-2.5);c.lineTo(d*14,y+e+3)}c.moveTo(d*3,-9);c.quadraticCurveTo(d*4,-15,d*9,-15.5)}c.stroke()}
- for(const d of [-1,1])ell(d*9.2,-15.5,1.6,1.6,ink);
- ell(0,5.6,8.2,6.6,ink);ell(0,5.6,7,5.4,'#8a2f1c');ell(-2,3.8,3.6,2,'#c25a3a');ell(0,-3,10.4,8.8,ink);ell(0,-3,9.2,7.6,'#a8432a');ell(-2.8,-6.3,4.4,2.4,'#d9744c');
- fEyes(0,-3.4,3,look,mood,blink);fMouth(0,1.7,2.2,mood)
+function foeGrinder(look=-1,mood='smirk',blink=0,face=1){ // Grinder mit Hanf im Spalt
+ for(let i=0;i<9;i++)r(-10+i*2.3,-6.6-(i*5%3),2.6,4,ink);
+ r(-12.4,-12.2,24.8,6.4,ink);r(-11.2,-11.2,22.4,4.3,'#a7afc4');r(-11.2,-11.2,22.4,1.2,'#eef2fa');for(let i=0;i<8;i++)r(-10.2+i*2.8,-9.6,1.1,2.7,'#747d96');
+ r(-10.6,-6.4,21.2,2.6,'#1f7a32');for(let i=0;i<10;i++)r(-10.4+i*2.15,-6.8+(i*7%3)*.5,1.7,1.7,['#5aba33','#cefa54','#2f9a3e','#ffb83e'][i*3%4]);
+ poly(ink,-12.4,-4.4,12.4,-4.4,12.4,9,10.6,11.4,-10.6,11.4,-12.4,9);poly('#a7afc4',-11.2,-3.3,11.2,-3.3,11.2,8.5,10,10.2,-10,10.2,-11.2,8.5);r(-11.2,-3.3,3.2,12,'#dfe5f0');r(7.6,-3.3,3.6,12,'#747d96');r(-11.2,-3.3,22.4,1,'#eef2fa');
+ if(face){fEyes(0,1.4,2.9,look,mood,blink);fMouth(0,6.9,2.5,mood)}else at(0,8.4,.78,()=>hanf(1,'#2f9a3e','#6fd060'))
+}
+function foeJoint(look=-1,mood='smirk',blink=0,face=1){ // Tüte mit Glut
+ poly(ink,-7.6,-11,7.6,-11,4.6,15,-4.6,15);poly('#fbf7ee',-6.4,-9.8,6.4,-9.8,4.6,6.4,-4.6,6.4);poly('#d6cfbf',2.8,-9.8,6.4,-9.8,4.6,6.4,2,6.4);poly('#d9a45a',-4.6,6.4,4.6,6.4,3.6,13.8,-3.6,13.8);poly('#a8763a',1.8,6.4,4.6,6.4,3.6,13.8,1.5,13.8);r(-4.7,5.8,9.4,1.2,'#5aba33');
+ poly(ink,-7.8,-10,-7,-15,-3,-17.4,2,-16.6,6.4,-17.6,7.8,-10);poly('#ff6a12',-6.5,-10.2,-5.8,-14.2,-2.7,-16,1.8,-15.3,5.4,-16,6.5,-10.2);poly('#ffd24a',-4.4,-10.6,-3.4,-13.4,0,-14,3.6,-13.2,4.4,-10.6);for(const [x,y] of [[-4.6,-14],[3.6,-14.6],[.2,-15.2]])r(x,y,1.8,1.3,'#8d868c');
+ for(const [x,y,z] of [[2,-20.5,2],[-.6,-23,2.5]])ell(x,y,z,z*.85,'#ffffffb0');
+ if(face){fEyes(0,-4,2.5,look,mood,blink);fMouth(0,1.7,2,mood)}else at(0,3.4,.62,()=>hanf())
 }
 </script>
 <script>
@@ -720,7 +727,7 @@ const live={
   const gy=foot(hu)+(hu>140?3:0),zz=min(1,(gy-9)/72);c.translate(50,gy);c.scale(zz,zz);c.translate(-50,-gy);
   // Turm
   box(60,gy-14,9,14,'g');box(83,gy-14,9,14,'g');box(56,gy-20,40,6.5,'g');box(62,gy-33,12,13,'z');box(79,gy-33,12,13,'z');box(58,gy-39,36,6.5,'g');
-  at(76,gy-38.5-13.4*.82,.82,()=>foeMilch(-1,'smirk',(t%3.2)<.12));
+  at(76,gy-38.5-14.4*.78,.78,()=>foeCbd(-1,'smirk',(t%3.2)<.12));
   at(76,gy-7.5,.8,()=>foeGaggi(-1,'smirk',((t+1)%3.6)<.12));
   // Schleuder
   const sx=17,sy=gy-34;poly(ink,sx-4,gy+3,sx-3.4,gy-17,sx-11,gy-31,sx-8,gy-38,sx-3,gy-37,sx+1,gy-23,sx+6,gy-37,sx+12,gy-37,sx+12,gy-31,sx+4,gy-16,sx+5,gy+3);
