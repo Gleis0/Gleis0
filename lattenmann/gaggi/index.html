@@ -478,7 +478,7 @@ function draw(){
  if(stop){c.globalAlpha=.12+.05*sin(t*6);c.fillStyle='#7ab8ff';c.fillRect(0,0,W,HH);c.globalAlpha=1;const w=T*MW-30,u=S.stopT/S.speed().stop;rr(BX+15,BY-9,w,7,4,'#1a0a03');rr(BX+16.500,BY-7.500,(w-3)*u,4,2,lin(BX,0,BX+w,0,'#7ab8ff','#ffffff'))}
  hud();for(const q of pops){const u=q.f/q.d;c.globalAlpha=u>.6?(1-u)/.4:1;label(q.s,clamp(q.x,34,W-34),q.y-u*26,q.z*(u<.12?u/.12:1),q.k);c.globalAlpha=1}
  if(big){const u=big.f/big.d,s=u<.13?mix(2.200,.94,u/.13):1;c.globalAlpha=u>.8?(1-u)/.2:min(1,u*12);at(BX+T*MW/2,BY+T*MH*.44,s*(T*MW)/374,()=>put(word(big.s)));c.globalAlpha=1}
- if(tipT>0&&S.ready<=.2){c.globalAlpha=min(1,tipT);const y=BY+T*15.500;plate(BX+T*MW/2,y,250,52);c.font='14px '+FONT;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText('Wischen: fahren',BX+T*MW/2,y-10);c.fillText('Tippen: Häufchen legen',BX+T*MW/2,y+11);c.globalAlpha=1}
+ if(tipT>0&&S.ready<=.2){c.globalAlpha=min(1,tipT);const y=BY+T*18.400;plate(BX+T*MW/2,y,250,52);c.font='14px '+FONT;c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText('Wischen: fahren',BX+T*MW/2,y-10);c.fillText('Tippen: Häufchen legen',BX+T*MW/2,y+11);c.globalAlpha=1}
  if(flash>0){c.globalAlpha=flash;c.fillStyle='#fff6d0';c.fillRect(0,0,W,HH);c.globalAlpha=1}}
 const word=s=>bling('w'+s,s,s.length>9?36:46,{w:380,q:min(3,K*1.100),paint:(w,z)=>{c.fillStyle=lin(0,-z*.5,0,z*.5,'#fffdf0','#ffe27a',[.5,'#f0a91c'],[.52,'#ffd24a'],'#a86a08');c.fillRect(-w,-z,w*2,z*2)}});
 function hud(){const pw=wide?88:min(88,(W-172*MS)/2+2),h=58,lx=wide?14+pw/2:10+pw/2,rx=wide?BX-pw/2-16:W-10-pw/2,y0=wide?48:max(92,BY-212*MS);
