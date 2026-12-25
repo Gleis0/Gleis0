@@ -334,7 +334,8 @@ manHead=function(mood){const happy=mood==='happy'||mood==='iced',bad=mood==='wor
  pa('M-1.800,-119 C-3.500,-111 -6,-107.500 -4,-105 C-1.800,-103.600 1.800,-103.600 4,-105 C6,-107.500 3.500,-111 1.800,-119',null,'#b07046',1.300);
  if(happy){const m=pa('M-12,-98.500 C-6,-96.500 6,-96.500 12,-98.500 C10,-87.500 -10,-87.500 -12,-98.500Z','#3a0f12',K0,1.600);c.save();c.clip(m);c.fillStyle='#dff3ff';c.fillRect(-12,-99,24,5.800);for(let i=-3;i<=3;i++)dia(i*3.400,-96,1.700,i%2?1:0);c.restore()}
  else if(mood==='sad')pa('M-8,-92 C-4,-96.500 4,-96.500 8,-92',null,'#5a1f1a',2.200);else if(bad)pa('M-7,-94 L7,-95.500',null,'#5a1f1a',2.200);
- else{const m=pa('M-9,-96.500 C-3,-94.500 6,-95 13,-100 C11,-91 -4,-89.500 -9,-96.500Z','#3a0f12',K0,1.500);c.save();c.clip(m);for(let i=-3;i<=3;i++)dia(i*3.400+1,-95-(i>0?i*.8:0),1.600,i%2?1:0);c.restore()}};</script><script>
+ else{const m=pa('M-9,-96.500 C-3,-94.500 6,-95 13,-100 C11,-91 -4,-89.500 -9,-96.500Z','#3a0f12',K0,1.500);c.save();c.clip(m);for(let i=-3;i<=3;i++)dia(i*3.400+1,-95-(i>0?i*.8:0),1.600,i%2?1:0);c.restore()}};
+const ln2=(k,w,a,b,d,e)=>{c.beginPath();c.moveTo(a,b);c.lineTo(d,e);c.strokeStyle=k;c.lineWidth=w;c.stroke()};</script><script>
 // ===== Kulissen: 0 Eisgarten, 1 Pagode, 2 Fuji, 3 Tokio, 4 Drachenpalast =====
 const SKY=[['#04101f','#0b3350','#1f7a8c','#7fd6d8'],['#0d0a2a','#2f2466','#7a4a9c','#f0a6c0'],['#02101a','#06324a','#0f7f7a','#9ff0c8'],['#070418','#1c0f45','#4a1470','#ff5aa8'],['#0c0704','#2c1608','#6a3a0c','#f0b040']];
 const WORLDS=['Eisgarten','Pagode','Fuji','Tokio','Drachenpalast'];
