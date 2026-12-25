@@ -12,7 +12,7 @@ nav{position:fixed;left:0;right:0;bottom:var(--low);display:grid;grid-template-c
 .card:nth-child(3n+1){transform:rotate(-1deg)}.card:nth-child(3n+2){transform:translateY(-2px) rotate(.5deg)}.card:nth-child(3n){transform:rotate(1.1deg)}
 .card>canvas:first-of-type{position:relative;width:100%;height:100%;display:block}
 .card::before{content:'';position:absolute;inset:5px 0 -5px;background:#0d082088;clip-path:polygon(5% 0,95% 0,100% 5%,100% 95%,95% 100%,5% 100%,0 95%,0 5%)}
-nav .new{position:absolute;width:40%;aspect-ratio:1;right:-6%;top:-12%;animation:wag 2.4s infinite steps(8)}
+nav .new{position:absolute;width:40%;aspect-ratio:1;right:-6%;top:-12%;animation:wag 2.4s infinite steps(8)}nav .new.classic{width:64%;aspect-ratio:1.5}
 @keyframes wag{50%{transform:rotate(11deg) scale(1.06)}}
 @media(hover:hover){.card:hover{transform:translateY(-7px) rotate(0)}}
 .card:active{transform:translateY(4px) scale(.98)}
@@ -21,7 +21,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:3px solid var(--ink);bac
 button:active{transform:translateY(2px)}button.on{background:#ffcb29;box-shadow:inset 0 3px #ffe88a,inset 0 -4px #ff9a1c}
 @media(min-aspect-ratio:11/10){
 :root{--gap:10px;--side:max(20px,env(safe-area-inset-left),env(safe-area-inset-right));--cw:min(11.4vw,28dvh);--ch:min(52dvh,var(--cw)*1.75)}
-nav{--cols:var(--n)!important;justify-content:end;right:var(--side)}nav .new{width:50%;top:-9%}
+nav{--cols:var(--n)!important;justify-content:end;right:var(--side)}nav .new{width:50%;top:-9%}nav .new.classic{width:72%}
 }
 @media(min-aspect-ratio:11/10) and (min-height:600px){:root{--gap:16px;--side:36px;--low:36px}}
 @media(min-aspect-ratio:11/10){#cup{position:fixed;right:var(--side);top:max(16px,env(safe-area-inset-top));width:60px;height:60px;transform:none}}
@@ -431,7 +431,7 @@ const still=matchMedia('(prefers-reduced-motion:reduce)'),{sin,cos,floor,min,max
 let t=0;
 // ---------- Spiele: für ein neues Spiel hier eine Zeile, dazu back.<name> (Kulisse) und live.<name> (Figuren) ----------
 const GAMES=[
- {g:'longboard',name:'Longboard',short:'Longboard',title:['LONG','BOARD'],ink:['SEA','#0d4a78']},
+ {g:'longboard',name:'Longboard',short:'Longboard',title:['LONG','BOARD'],ink:['SEA','#0d4a78'],classic:1},
  {g:'ausbruch',name:'Ausbruch',short:'Ausbruch',title:['AUS','BRUCH'],ink:['FIRE','#ad3b22']},
  {g:'angry',name:'Angry Latten',short:'Angry',title:['ANGRY','LATTEN'],ink:['HOT','#6d1026'],neu:1},
  {g:'jump',name:'Latten Jump',short:'Jump',title:['LATTEN','JUMP'],ink:['LIME','#1d5a34'],neu:1},
@@ -439,7 +439,7 @@ const GAMES=[
 ];
 const nav=document.querySelector('nav'),tag=(n,a={},...k)=>{const e=document.createElement(n);for(const x in a)e.setAttribute(x,a[x]);e.append(...k);return e},pic=()=>tag('canvas',{'aria-hidden':'true'});
 for(const q of GAMES){
- q.el=tag('a',{class:'card',href:q.g+'/'},q.cv=pic());if(q.neu)q.el.append(q.star=tag('canvas',{class:'new','aria-hidden':'true'}));q.el.append(tag('span',{class:'sr'},q.name+(q.neu?' (neu)':'')));nav.append(q.el);
+ q.el=tag('a',{class:'card',href:q.g+'/'},q.cv=pic());if(q.neu||q.classic)q.el.append(q.star=tag('canvas',{class:q.neu?'new':'new classic','aria-hidden':'true'}));q.el.append(tag('span',{class:'sr'},q.name+(q.neu?' (neu)':q.classic?' (Classic)':'')));nav.append(q.el);
  q.tab=tag('button',{type:'button','aria-label':q.name},q.thumb=pic(),q.short);document.querySelector('.pick').append(q.tab)
 }
 nav.append(tag('button',{id:'cup',class:'card','aria-label':'Rangliste','aria-haspopup':'dialog'},pic()));
@@ -742,7 +742,7 @@ function dress(){
    const [a,b]=q.title,[cn,sh]=q.ink,cols=HUES[cn],f=u>140?1:.8,s=min(2.55*f,84/(max(a.length,b.length*1.12)*6));
    c.translate(50,u-9-16.9*s+(u>140?0:2));c.transform(1,-.045,-.1,1,0,0);word(a,-1,0,s,1,WHITE);word(b,2,8.4*s,s,b.length>5?1.05:1.16,cols,sh)
   })
-  if(!q.star)continue;const nb=q.star,z=nb.offsetWidth;nb.width=nb.height=Math.round(z*d);onto(nb,z*d/60,()=>{T=null;c.translate(30,30);c.rotate(.2);
+  if(!q.star)continue;const nb=q.star,z=nb.offsetWidth;nb.width=Math.round(z*d);nb.height=Math.round(nb.offsetHeight*d);if(q.classic){onto(nb,z*d/90,()=>{T=null;c.translate(45,30);c.rotate(.13);for(const [w,h,k] of [[43.5,25,ink],[40.5,22,'#ffffff'],[38.5,20,'#1769b5']]){c.fillStyle=k;c.beginPath();for(let i=0;i<32;i++){const a=i/32*TAU,m=i%2?.87:1;c.lineTo(cos(a)*w*m,sin(a)*h*m)}c.closePath();c.fill()}word('CLASSIC',0,-5.2,1.5,1,WHITE,'#0b2c5c')});continue}onto(nb,z*d/60,()=>{T=null;c.translate(30,30);c.rotate(.2);
   for(const [R,q] of [[29,ink],[25.5,'#ffffff'],[23.5,'#e8392f']]){c.fillStyle=q;c.beginPath();for(let i=0;i<24;i++){const a=i/24*TAU,m=i%2?R-5:R;c.lineTo(cos(a)*m,sin(a)*m)}c.closePath();c.fill()}word('NEU',0,-6.5,1.95,1,WHITE,'#8a1420')})
  }
  const cb=$('cup').firstChild,zc=$('cup').offsetWidth,zh=$('cup').offsetHeight,kc=zc*d/100,u=zh/zc*100,big=zc>90&&!G.wide;cb.width=Math.round(zc*d);cb.height=Math.round(zh*d);onto(cb,kc,()=>{T=null;const f=big?1:1.7;step(0,0,100,u,2.5*f);c.fillStyle=ink;c.fill();step(2.6*f,2.6*f,100-5.2*f,u-5.2*f,2.5*f);c.fillStyle='#fff4d5';c.fill();c.save();c.clip();r(0,u-9*f,100,9*f,'#efc078');r(0,2.6*f,100,2*f,'#ffffff');
