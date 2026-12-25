@@ -441,6 +441,35 @@ function rider(t,lean,jump,duck,menu,flip=0){
  r(6,-47,3,3,'#d9540e');r(-9,-45.5,1.5,2.5,'#ff9a45');r(-11,-44,25,.5,'#ffc27a');r(1,-48,2,5,white);r(0,-47,4,2,white);c.restore()
 }
 
+// ===== Lattenwelt-Gegner (für Angry, Jump und Startbild) =====
+function fEyes(x,y,s,look,mood,blink){for(const k of [-1,1]){const ex=x+k*s*1.05;ell(ex,y,s+.7,s*1.12+.7,ink);if(blink){ell(ex,y,s,s*1.12,'#f2d8b8');r(ex-s,y-.4,s*2,.9,ink);continue}ell(ex,y,s,s*1.12,'#ffffff');const big=mood==='fear'?.32:.48;ell(ex+look*s*.4,y+(mood==='fear'?0:s*.15),s*big,s*big,ink);if(mood!=='fear')poly(ink,x+k*s*.15,y-s*(mood==='hurt'?1.35:.75),x+k*s*2.3,y-s*(mood==='hurt'?.85:1.85),x+k*s*2.3,y-s*(mood==='hurt'?.45:1.35),x+k*s*.2,y-s*(mood==='hurt'?.9:.25))}}
+function fMouth(x,y,s,mood){if(mood==='fear'){ell(x,y+s*.1,s*.7,s*.8,ink);ell(x,y+s*.35,s*.42,s*.4,'#d8506a')}else if(mood==='hurt'){c.strokeStyle=ink;c.lineWidth=1.1;c.beginPath();c.moveTo(x-s,y+s*.5);c.quadraticCurveTo(x,y-s*.5,x+s,y+s*.5);c.stroke()}else{poly(ink,x-s*1.2,y-s*.3,x+s*1.2,y-s*.5,x+s*.7,y+s*.65,x-s*.6,y+s*.6);poly('#ffffff',x-s*.9,y-s*.12,x+s*.95,y-s*.28,x+s*.75,y+s*.12,x-s*.7,y+s*.18)}}
+function foeGaggi(look=-1,mood='smirk',blink=0,king=0){ // rote Giebelbox, gelber Kackhaufen mit Gesicht
+ if(!king){poly(ink,-6.4,-9,-5.8,-16,5.8,-16,6.4,-9);poly('#e3202c',-5.2,-9,-4.7,-14.8,4.7,-14.8,5.2,-9);r(-4.7,-14.8,9.4,1.1,'#ff6a5a');r(-3.4,-13,6.8,2.6,ink);r(-2.7,-12.4,5.4,1.4,'#7a0a14')}
+ else{poly(ink,-6.8,-9,-8,-17.4,-3.6,-14,0,-19,3.6,-14,8,-17.4,6.8,-9);poly('#ffcf3a',-5.9,-10,-6.8,-15.2,-3.3,-12.4,0,-17,3.3,-12.4,6.8,-15.2,5.9,-10);poly('#fff0a0',-5.9,-10,-6.8,-15.2,-3.9,-12.8,-4,-10);for(const [x,y,k] of [[-7.6,-17,'#5ff0b0'],[0,-18.7,'#ff5a8a'],[7.6,-17,'#5ff0b0']]){ell(x,y,1.5,1.5,ink);ell(x,y,.95,.95,k)}}
+ poly(ink,-11,-4.6,-6.8,-11,6.8,-11,11,-4.6,10.2,9.4,-10.2,9.4);poly('#c21522',-9.6,-5,-6.2,-9.9,6.2,-9.9,9.6,-5);poly('#ff4d48',-9.6,-5,-6.2,-9.9,-3.6,-9.9,-5.6,-5);
+ poly('#e3202c',-9.8,-4.2,9.8,-4.2,9,8.2,-9,8.2);poly('#ff4d48',-9.8,-4.2,-7,-4.2,-6.5,8.2,-9,8.2);poly('#a90f1c',7,-4.2,9.8,-4.2,9,8.2,6.5,8.2);
+ const G='#ffcf1a',P=[[5.4,7.4,2.7],[1.3,5.5,2.5],[-2.5,3.5,2.1]];for(const [y,w,h] of P)ell(0,y,w+1,h+1,ink);poly(ink,-3,-3.4,-2,-6.4,2.6,-10,2.5,-7,3.6,-3.4);for(const [y,w,h] of P){ell(0,y,w,h,'#c98a00');ell(-.4,y-.5,w-.5,h-.5,G);ell(-w*.5,y-h*.45,w*.24,.6,'#fff3b0')}poly(G,-1.8,-3.8,-1,-5.8,1.7,-8.2,1.5,-6.4,2.2,-3.8);
+ fEyes(0,1.1,1.95,look,mood,blink);fMouth(0,5.6,1.9,mood)
+}
+function foeRahm(look=-1,mood='smirk',blink=0){ // Kafirähmli mit aufgerissenem Deckel
+ poly(ink,-11.2,-6,11.2,-6,8.3,10.6,-8.3,10.6);poly('#fff6e2',-9.9,-5,9.9,-5,7.3,9.3,-7.3,9.3);poly('#dcc9a4',5.6,-5,9.9,-5,7.3,9.3,4.3,9.3);for(const x of [-6.4,-3.3,3.3])poly('#eadcc0',x*1.12,-3,x*1.12+.9,-3,x*.86+.8,9.3,x*.86,9.3);r(-7.4,7.6,14.8,1.7,'#c98d58');
+ poly(ink,5,-9,15,-16.5,17.6,-13,11,-5.5);poly('#c9d2e0',6.4,-8.6,14.6,-14.7,16,-12.9,10.6,-7);poly('#ffffff',6.4,-8.6,14.6,-14.7,15,-14.2,7.6,-8);
+ ell(0,-7,12.4,3.5,ink);ell(0,-7.2,11,2.4,'#c9d2e0');ell(.5,-6.9,9.2,1.6,'#fffdf6');ell(-3,-7.3,4,.6,'#ffffff');
+ fEyes(0,-.2,2.9,look,mood,blink);fMouth(0,5.1,2.4,mood)
+}
+function foeMilch(look=-1,mood='smirk',blink=0){ // saure Milch: verbeulter Karton, grüner Schimmel
+ r(-7.2,-22,14.4,5,ink);r(-6,-21,12,3,'#f4f8ff');r(-6,-18.8,12,.9,'#b9c8dc');poly(ink,-7.4,-18.2,7.4,-18.2,12,-8.4,-12,-8.4);poly('#3aa05a',-6.4,-17,6.4,-17,10.3,-9,-10.3,-9);poly('#5cc47a',-6.4,-17,-1.6,-17,-4,-9,-10.3,-9);
+ r(-12,-9.2,24,22.6,ink);r(-10.7,-8,21.4,20.2,'#f4f8ff');r(6.4,-8,4.3,20.2,'#c4d2e6');r(-10.7,-8,2.4,20.2,'#ffffff');r(-10.7,7.2,21.4,5,'#3aa05a');r(6.4,7.2,4.3,5,'#28794a');print('SAUER',0,9.8,4.2,'#ffffff');
+ const S='#a8d84a';r(-10.7,-8,21.4,1.8,S);for(const [x,h] of [[-9.6,5],[-5.6,2.6],[3.2,3],[7.6,6]]){r(x,-7,2.6,h,S);ell(x+1.3,-7+h,1.3,1.4,S)}ell(8.9,-2.2,.6,.8,'#e6ff9a');
+ fEyes(0,-1.4,3.3,look,mood,blink);fMouth(0,4.5,2.6,mood)
+}
+function foeAnt(look=-1,mood='smirk',blink=0){ // dicke Zuckerameise
+ c.lineCap='round';for(const [w,k] of [[3.2,ink],[1.4,'#a8432a']]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();for(const d of [-1,1]){for(const [y,e] of [[2,-1],[5,3],[7.5,8]]){c.moveTo(d*5,y);c.lineTo(d*11.5,y+e-2.5);c.lineTo(d*14,y+e+3)}c.moveTo(d*3,-9);c.quadraticCurveTo(d*4,-15,d*9,-15.5)}c.stroke()}
+ for(const d of [-1,1])ell(d*9.2,-15.5,1.6,1.6,ink);
+ ell(0,5.6,8.2,6.6,ink);ell(0,5.6,7,5.4,'#8a2f1c');ell(-2,3.8,3.6,2,'#c25a3a');ell(0,-3,10.4,8.8,ink);ell(0,-3,9.2,7.6,'#a8432a');ell(-2.8,-6.3,4.4,2.4,'#d9744c');
+ fEyes(0,-3.4,3,look,mood,blink);fMouth(0,1.7,2.2,mood)
+}
 </script><script>
 function starP(x,y,s,color){r(x-s,y,s*2+1,1,color);r(x,y-s,1,2*s+1,color);r(x-1,y-1,3,3,color)}
 // Gemeinsame Zusatz-Grafiken (nach art.js laden). Alle um (0,0) zentriert, ca. 30-44 Einheiten gross.
@@ -962,21 +991,12 @@ const sy=y=>VH-(y-camY);
 const tiles={};
 function tile(key,w,h,fn){let b=tiles[key];if(!b){const old=c,keep=T,q=3.4,m=3;b=tiles[key]=document.createElement('canvas');b.width=Math.ceil((w+m*2)*q);b.height=Math.ceil((h+m*2)*q);b.w=w+m*2;b.h=h+m*2;c=b.getContext('2d');c.setTransform(q,0,0,q,b.width/2,b.height/2);T=null;fn();light(b.width,b.height,.75);c=old;T=keep}c.drawImage(b,-b.w/2,-b.h/2,b.w,b.h)}
 function hand(x,y,s,down){at(x,y,s,()=>{if(down){c.strokeStyle='#ffffffcc';c.lineWidth=1.4;const q=(t*1.6)%1;c.globalAlpha=1-q;c.beginPath();c.arc(0,0,3+q*9,0,TAU);c.stroke();c.globalAlpha=1}poly(ink,-2.8,-1.500,2.8,-1.500,2.8,8,9.500,10,9.500,20,-5,20,-8.500,12,-6.500,10,-2.800,12);poly('#ffffff',-1.500,0,1.500,0,1.500,9.200,8.200,11.200,8.200,18.700,-4.200,18.700,-7,12.500,-6,11.500,-1.500,14.500)})}
-// ===== Teebande (wie in Angry Latten) =====
+// ===== Gegner aus der Lattenwelt =====
 function eyes(x,y,s,look,mood,blink){for(const k of [-1,1]){const ex=x+k*s*1.05;ell(ex,y,s+.7,s*1.12+.7,ink);if(blink){ell(ex,y,s,s*1.12,'#f2d8b8');r(ex-s,y-.4,s*2,.9,ink);continue}ell(ex,y,s,s*1.12,'#ffffff');const big=mood==='fear'?.32:.48;ell(ex+look*s*.4,y+(mood==='fear'?0:s*.15),s*big,s*big,ink);if(mood!=='fear')poly(ink,x+k*s*.15,y-s*(mood==='hurt'?1.35:.75),x+k*s*2.3,y-s*(mood==='hurt'?.85:1.85),x+k*s*2.3,y-s*(mood==='hurt'?.45:1.35),x+k*s*.2,y-s*(mood==='hurt'?.9:.25))}}
 function mouth(x,y,s,mood){if(mood==='fear'){ell(x,y+s*.1,s*.7,s*.8,ink);ell(x,y+s*.35,s*.42,s*.4,'#d8506a')}else if(mood==='hurt'){c.strokeStyle=ink;c.lineWidth=1.1;c.beginPath();c.moveTo(x-s,y+s*.5);c.quadraticCurveTo(x,y-s*.5,x+s,y+s*.5);c.stroke()}else{poly(ink,x-s*1.2,y-s*.3,x+s*1.2,y-s*.5,x+s*.7,y+s*.65,x-s*.6,y+s*.6);poly('#ffffff',x-s*.9,y-s*.12,x+s*.95,y-s*.28,x+s*.75,y+s*.12,x-s*.7,y+s*.18)}}
 function drawFoe(type,mood,blink,look=-1){
  const who={elfe:0,mamba:1,frust:3,taube:3}[type];if(who!=null){c.save();c.translate(0,20.5+Math.sin(t*3)*.6);c.scale(.76,.76);BOSSES[who].draw(1,mood==='fear'?.9:.25+.25*Math.sin(t*2),mood!=='hurt');c.restore();if(mood==='hurt')for(let k=0;k<4;k++){const a=t*4+k*1.57;star4(Math.cos(a)*13,-26+Math.sin(a)*4,2.6,'#ffe27a')}return}
- if(type==='beutel'){c.strokeStyle=ink;c.lineWidth=1;c.beginPath();c.moveTo(0,-8);c.quadraticCurveTo(5,-15,10,-9);c.stroke();r(7,-10,7,7.5,ink);r(8,-9,5,5.5,'#ffcf3a');ell(10.5,-6.2,1.4,1.7,'#5a9a3a');
-  poly(ink,-5,-9.6,5,-9.6,9,-5,9.2,8.6,-9.2,8.6,-9,-5);poly('#fdf2d0',-4.4,-8.4,4.4,-8.4,7.8,-4.6,8,7.4,-8,7.4,-7.8,-4.6);c.save();c.beginPath();c.rect(-8,1.2,16,6.2);c.clip();r(-8,1.2,16,7,'#c9893c');for(let i=0;i<9;i++)r(-7.5+i*1.8,2+(i*7%5),1.6,1.2,['#8a5320','#e0a860'][i%2]);c.restore();r(-4.4,-8.4,8.8,1.4,'#d9c391');r(-1,-9.4,2,2.6,'#9aa2b2');r(-7,-3,1.2,9,'#ffffff');eyes(0,-2.6,2.7,look,mood,blink);mouth(0,4,2.6,mood)}
- else if(type==='tasse'){c.strokeStyle=ink;c.lineWidth=5;c.beginPath();c.arc(9.5,-.5,4.2,-1.4,1.5);c.stroke();c.strokeStyle='#ffffff';c.lineWidth=2.6;c.beginPath();c.arc(9.5,-.5,4.2,-1.4,1.5);c.stroke();ell(0,8.4,10.5,2.4,ink);ell(0,8,9.2,1.5,'#7fb8ea');
-  poly(ink,-10.4,-8,10.4,-8,8.6,4.5,5,9,-5,9,-8.6,4.5);poly('#ffffff',-9.2,-7,9.2,-7,7.6,4,4.4,7.8,-4.4,7.8,-7.6,4);poly('#c9dcf0',4.6,-7,9.2,-7,7.6,4,4.4,7.8,1.5,7.8,4.4,3);r(-8.6,-5.4,17.2,1.8,'#2f7fd0');for(let i=-3;i<4;i++)ell(i*2.5,5.8,.9,.9,'#2f7fd0');ell(0,-7.6,10,2.5,ink);ell(0,-7.6,8.8,1.7,'#b5601e');ell(-2,-7.9,4,.7,'#e09a4a');eyes(0,-.6,2.8,look,mood,blink);mouth(0,4.6,2.3,mood)}
- else if(type==='kanne'){c.lineCap='round';for(const [z,k] of [[6,ink],[3.6,'#2a74c4']]){c.strokeStyle=k;c.lineWidth=z;c.beginPath();c.moveTo(-9,3);c.quadraticCurveTo(-14,1,-14.5,-5.5);c.stroke();c.beginPath();c.arc(11,.5,5,-1.5,1.6);c.stroke()}
-  ell(0,1.2,12,11.2,ink);ell(0,1.2,10.7,9.9,'#2f86d8');ell(-3,-1.8,6.5,6,'#5aa8f0');ell(4,6.5,6,3.4,'#1f62a8');r(-7,10.4,14,2.4,ink);r(-6,10.4,12,1.3,'#ffcf3a');ell(0,-9,7.4,2.8,ink);ell(0,-9.2,6.2,1.8,'#ffcf3a');ell(0,-12,2.6,2.4,ink);ell(0,-12,1.6,1.4,'#ff5a3a');for(let i=-2;i<3;i++)ell(i*3.6,8.4,1,1,'#ffffff');eyes(0,-1.6,3.2,look,mood,blink);mouth(0,5,3,mood)}
- else{for(const k of [-1,1]){r(k*9-2.5,16,5,5.5,ink);r(k*9-1.5,16,3,4.3,'#a8781c')}for(const k of [-1,1]){c.strokeStyle=ink;c.lineWidth=5;c.beginPath();c.arc(k*17,-1,5,k>0?-1.6:1.6,k>0?1.6:-1.6);c.stroke();c.strokeStyle='#ffd34a';c.lineWidth=2.5;c.beginPath();c.arc(k*17,-1,5,k>0?-1.6:1.6,k>0?1.6:-1.6);c.stroke()}
-  poly(ink,-14,-14,14,-14,19,0,13,18,-13,18,-19,0);poly('#e0a526',-12.6,-12.6,12.6,-12.6,17.4,0,12,16.6,-12,16.6,-17.4,0);poly('#ffd95a',-12.6,-12.6,-4,-12.6,-7,16.6,-12,16.6,-17.4,0);poly('#a8781c',8,-12.6,12.6,-12.6,17.4,0,12,16.6,7,16.6,11,0);r(-15,-11,30,2.2,'#fff0a8');r(-13,12.5,26,2.2,'#fff0a8');
-  poly(ink,-10,-13,-12,-23,-5,-18,0,-25,5,-18,12,-23,10,-13);poly('#ff5a3a',-8.6,-14.2,-10,-20,-4.6,-16.2,0,-22.4,4.6,-16.2,10,-20,8.6,-14.2);for(const k of [-1,0,1])ell(k*10.5*(k?1:0),k?-22:-24.4,1.7,1.7,'#ffcf3a');
-  eyes(0,-3.6,4.6,look,mood,blink);r(-2.4,2.5,4.8,6,ink);r(-1.4,2.5,2.8,5,'#c9ced8');r(-4.6,1.8,9.2,2.2,ink);r(-3.8,2.2,7.6,1.1,'#eef2f8');mouth(0,11,4,mood)}
+ (type==='beutel'?foeRahm:type==='tasse'?foeAnt:foeMilch)(look,mood,blink)
 }
 // ===== Lattenmann von vorne, hüpfend: u=1 steigt, 0 Scheitel, -1 fällt =====
 function limb(P,w0,w1,color){c.lineJoin='round';c.lineCap='butt';for(const [w,k] of [[w0,ink],[w1,color]]){c.strokeStyle=k;c.lineWidth=w;c.beginPath();c.moveTo(...P[0]);c.lineTo(...P[1]);c.lineTo(...P[2]);c.stroke()}}
@@ -1051,7 +1071,7 @@ function drawBoss(){
 }
 function drawBad(o){
  if(o.k==='meteor'){for(let i=0;i<3;i++){const w=10-i*3,h=(56-i*15)*(.9+.1*Math.sin(t*50+i));c.fillStyle=['#ff5a2a99','#ffb03acc','#fff3c0'][i];c.beginPath();c.moveTo(-w,2);c.quadraticCurveTo(-w*.8,-h*.5,0,-h);c.quadraticCurveTo(w*.8,-h*.5,w,2);c.fill()}soft('#ff7a2a',30,0,0,.8);c.rotate(t*5);tile('shotflieger',40,48,rock);return}
- if(o.k==='tropfen'){ell(0,0,4.6,5.4,ink);ell(0,.4,3.4,4.2,'#d98a2b');ell(-1,-1,1,1.4,'#ffe0a0');return}
+ if(o.k==='tropfen'){ell(0,0,4.6,5.4,ink);ell(0,.4,3.4,4.2,'#dcefa0');ell(-1,-1,1,1.4,'#ffffff');return}
  if(o.k==='taube'){soft(o.good?'#8dff4a':'#ff3a1a',22,0,0,.9);if(!o.good)for(let i=0;i<5;i++){const a=t*9+i*1.26,z=11+Math.sin(t*22+i)*2;poly(i%2?'#ff7714':'#ffcf3a',Math.cos(a)*z-2.5,Math.sin(a)*z+3,Math.cos(a)*z,Math.sin(a)*z-6,Math.cos(a)*z+2.5,Math.sin(a)*z+3)}}
  c.rotate(o.k==='taube'?Math.sin(t*5+o.sp)*.3:t*o.sp);const z=o.k==='taube'?.74:o.k==='flieger'?.72:.74;c.scale(z,z);tile('shot'+o.k,40,48,()=>{if(o.k==='elfe')c.translate(0,5);SHOT[o.k]()})
 }
